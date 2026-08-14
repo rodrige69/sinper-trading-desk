@@ -25,7 +25,7 @@ export function toFocusStock(c: PremarketCandidate): FocusStock {
     status: "WAIT",
     vwapRelation: c.pmLocation === "NEAR HIGH" ? "ABOVE" : "BELOW",
     emaIntact: c.pmRank >= 60,
-    atrFromVwap: Number((Math.random() * 2.2).toFixed(2)),
+    atrFromVwap: Number((((Math.abs(c.pctChange) * 0.18 + c.pmRank * 0.012) % 2.2)).toFixed(2)),
     pmHigh: Number((c.price * 1.015).toFixed(2)),
     pmSupport: Number((c.price * 0.978).toFixed(2)),
     checklist,
